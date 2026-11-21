@@ -49,4 +49,4 @@ Links to GitHub, support pages and social profiles open in your default browser.
 
 ## Contact
 
-Raise privacy questions in the project's issue tracker.
+Email privacy questions to contact@mohitarora.me. You can also raise them in the project's issue tracker.

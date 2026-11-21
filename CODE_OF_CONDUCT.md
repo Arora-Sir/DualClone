@@ -20,7 +20,7 @@ We want participation in this project to be a respectful, harassment-free experi
 
 ## Enforcement
 
-Maintainers may edit, hide or remove comments, issues and pull requests that break these rules, and may block repeat offenders. Report a problem privately through a [GitHub security advisory](https://github.com/Arora-Sir/DualClone/security/advisories/new) marked as a conduct report, or by contacting the maintainer through their GitHub profile.
+Maintainers may edit, hide or remove comments, issues and pull requests that break these rules, and may block repeat offenders. Report a problem privately through a [GitHub security advisory](https://github.com/Arora-Sir/DualClone/security/advisories/new) marked as a conduct report, or by emailing contact@mohitarora.me.
 
 ## Scope
 

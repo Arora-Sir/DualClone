@@ -6,7 +6,7 @@ Only the latest release receives security fixes.
 
 ## Reporting a vulnerability
 
-Report privately through [GitHub private vulnerability reporting](https://github.com/Arora-Sir/DualClone/security/advisories/new). Do not open a public issue for a security problem.
+Report privately through [GitHub private vulnerability reporting](https://github.com/Arora-Sir/DualClone/security/advisories/new). If GitHub advisories are not usable, email contact@mohitarora.me. Do not open a public issue for a security problem.
 
 Include the app version, the device and Android version, steps to reproduce and the impact you see. You will get an acknowledgement within a week. Fixes ship in a new release and are noted in the changelog once users can update.
 
