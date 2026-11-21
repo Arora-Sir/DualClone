@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECTED_EMAILS = {"cs.mohitaroraofficial" + "@gmail.com"}
+EXPECTED_EMAILS = {"29508236+Arora-Sir@users.noreply.github.com"}
 MAX_FILE_BYTES = 2_000_000
 
 FORBIDDEN = re.compile(
