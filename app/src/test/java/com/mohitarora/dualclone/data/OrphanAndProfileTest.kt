@@ -24,6 +24,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -99,6 +100,20 @@ class OrphanAndProfileTest {
             repo.select(10)
             assertEquals(10, repo.selected.value?.userId)
             assertEquals(10, settings.selectedProfileId.value)
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun refreshPublishesTheProfilesBeforeItReturns() = runBlocking {
+        // NOTE: The application scope runs apart from the caller, modelled here by a dispatcher that never runs on its own.
+        val scope = CoroutineScope(SupervisorJob() + StandardTestDispatcher())
+        try {
+            val repo = ProfileRepositoryImpl(gateway, InMemorySettings(), scope)
+            gateway.on("pm list users", Fixtures.USERS_TABLET)
+            repo.refresh()
+            assertEquals(listOf(10, 95, 150), repo.profiles.value.map { it.userId })
         } finally {
             scope.cancel()
         }
