@@ -117,7 +117,10 @@ app/debug/
 docs/HANDOFF_*.md
 
 # Local owner tools and automation leftovers, never published
-TRIAGE_REPORT_*.md
+/BATCH_TRIAGE_REPORT.md
+/TRIAGE_REPORT_*.md
+/comments/
+/pr_reviews/
 scripts/reproduce_issue_*.py
 scripts/release/key_backup.ps1
 scripts/release/key_backup.bat
