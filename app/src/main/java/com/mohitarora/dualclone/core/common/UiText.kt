@@ -15,10 +15,14 @@ sealed interface UiText {
 
     fun resolve(context: Context): String = when (this) {
         is Plain -> value
-        is Res -> context.getString(id, *args.toTypedArray())
-        is Plural -> context.resources.getQuantityString(id, count, *args.toTypedArray())
+        is Res -> context.getString(id, *resolveArgs(context, args))
+        is Plural -> context.resources.getQuantityString(id, count, *resolveArgs(context, args))
     }
 }
+
+// NOTE: An argument may itself be a UiText, such as a profile name inside a sentence, so it is resolved in the same language first.
+private fun resolveArgs(context: Context, args: List<Any>): Array<Any> =
+    args.map { if (it is UiText) it.resolve(context) else it }.toTypedArray()
 
 /** One-shot events shown as a snackbar. Replaces the single-slot statusMessage field. */
 data class UiEvent(val message: UiText, val actionLabel: UiText? = null, val actionId: String? = null)

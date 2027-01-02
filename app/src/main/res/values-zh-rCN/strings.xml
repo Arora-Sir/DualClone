@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared actions -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_apply">应用</string>
+    <string name="action_done">完成</string>
+    <string name="action_clear">清除</string>
+    <string name="action_retry">重试</string>
+    <string name="action_open">打开</string>
+    <string name="action_check_again">重新检查</string>
+    <string name="action_continue">继续</string>
+    <string name="dc_loading">正在加载</string>
+    <!-- Joiners for lines built from several parts -->
+    <string name="separator_sentence">。</string>
+    <string name="separator_list">、</string>
+
+    <!-- Theme -->
+    <string name="theme_preset_wallpaper">壁纸取色</string>
+    <string name="theme_preset_default">默认</string>
+    <string name="theme_preset_one_ui">蓝色</string>
+    <string name="theme_preset_orange">橙色</string>
+    <string name="theme_preset_emerald">翠绿</string>
+    <string name="theme_preset_purple">紫色</string>
+    <string name="theme_preset_rose">玫红</string>
+    <string name="theme_preset_mono">黑白</string>
+    <string name="theme_preset_red">红色</string>
+    <string name="theme_preset_cyan">青色</string>
+    <string name="theme_preset_green">绿色</string>
+    <string name="theme_preset_custom">自定义</string>
+    <string name="theme_mode_system">跟随系统</string>
+    <string name="theme_mode_light">浅色</string>
+    <string name="theme_mode_dark">深色</string>
+    <string name="palette_selected">已选择</string>
+    <string name="palette_not_selected">未选择</string>
+
+    <!-- Errors and generic feedback -->
+    <string name="error_no_app_for_link">没有应用可以打开此链接</string>
+    <string name="error_secure_folder_missing">此设备上未找到安全文件夹，或安全文件夹处于锁定状态</string>
+    <string name="error_shizuku_not_installed">未安装 Shizuku</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">设置</string>
+    <string name="settings_section_appearance">外观</string>
+    <string name="settings_section_profiles">空间与 Shizuku</string>
+    <string name="settings_section_data">数据</string>
+    <string name="settings_section_updates">更新与关于</string>
+    <string name="settings_section_support">支持与开发者</string>
+
+    <string name="settings_header_version">版本 %1$s（内部版本 %2$d）</string>
+    <string name="settings_header_icon_description">DualClone 应用图标</string>
+    <string name="settings_badge_offline">无跟踪器</string>
+    <string name="settings_diagnostics_unlocked">已解锁开发者诊断</string>
+    <plurals name="settings_tap_hint">
+        <item quantity="other">再点按 %d 次即可解锁诊断功能</item>
+    </plurals>
+
+    <string name="appearance_mode_title">主题模式</string>
+    <string name="appearance_palette_title">配色方案</string>
+    <string name="appearance_palette_title_selected">配色方案：%1$s</string>
+    <string name="appearance_lift_title">卡片层次</string>
+    <string name="appearance_lift_recommended">推荐</string>
+    <string name="appearance_lift_reset">重置</string>
+    <string name="appearance_lift_step">%1$d / 10</string>
+    <string name="appearance_lift_summary">卡片层次：%1$s。点按可调整。</string>
+    <string name="appearance_amoled_title">AMOLED 纯黑</string>
+    <string name="appearance_amoled_summary">为 OLED 屏幕使用纯黑背景</string>
+    <string name="appearance_amoled_disabled">仅在深色模式下可用</string>
+    <string name="custom_color_hue">色相</string>
+    <string name="custom_color_hex_label">十六进制颜色</string>
+    <string name="custom_color_hex_error">请输入六位十六进制数字，例如 00BCD4</string>
+    <string name="custom_color_preview_title">预览</string>
+    <string name="custom_color_preview_button">示例按钮</string>
+    <string name="custom_color_preview_badge">示例标签</string>
+    <string name="custom_color_help">拖动选取颜色，或输入十六进制色值。应用会根据它生成强调色。</string>
+    <string name="custom_color_reset">重置</string>
+    <string name="custom_color_hue_state">%1$d 度</string>
+    <string name="custom_color_square">饱和度与亮度</string>
+    <string name="custom_color_square_state">饱和度百分之 %1$d，亮度百分之 %2$d</string>
+    <string name="custom_color_more_saturated">提高饱和度</string>
+    <string name="custom_color_less_saturated">降低饱和度</string>
+    <string name="custom_color_brighter">调亮</string>
+    <string name="custom_color_darker">调暗</string>
+    <string name="custom_color_contrast_dark">深色卡片上的对比度 %1$.1f 比 1</string>
+    <string name="custom_color_contrast_light">浅色卡片上的对比度 %1$.1f 比 1</string>
+
+    <string name="profiles_shizuku_open">打开 Shizuku</string>
+    <string name="profiles_shizuku_setup">设置 Shizuku</string>
+    <string name="profiles_empty">尚未找到任何空间。请启动 Shizuku 并授予权限。</string>
+    <string name="profiles_user_id">用户 %1$d</string>
+    <string name="profiles_chip_running">运行中</string>
+    <string name="profiles_chip_paused">已暂停</string>
+    <string name="profiles_chip_stopped">已停止</string>
+    <string name="profiles_chip_restricted">受限</string>
+    <string name="profile_kind_primary">主空间</string>
+    <string name="profile_kind_dual">Dual Messenger</string>
+    <string name="profile_kind_work">工作资料</string>
+    <string name="profile_kind_secure">安全文件夹</string>
+    <string name="profile_kind_other">其他用户</string>
+    <string name="profiles_dual_missing_title">尚未启用 Dual Messenger</string>
+    <string name="profiles_dual_missing_body">在启用一次之前，三星会保持 Dual Messenger（应用双开）关闭。DualClone 可以通过 Shizuku 启用它。</string>
+    <string name="profiles_dual_missing_action">启用 Dual Messenger</string>
+    <string name="profiles_knox_title">打开安全文件夹</string>
+    <string name="profiles_knox_summary">Samsung Knox 禁止通过命令行向安全文件夹添加分身。请直接打开安全文件夹添加应用。</string>
+
+    <string name="data_backup_title">备份与恢复</string>
+    <string name="data_backup_summary">导出或导入分身列表和设置</string>
+    <string name="data_orphans_title">缺少原应用的分身</string>
+    <string name="data_orphans_summary">查找并移除原应用已卸载的分身</string>
+    <string name="data_refresh_launcher_title">刷新桌面</string>
+    <string name="data_refresh_launcher_summary">重启桌面以清除残留图标</string>
+    <string name="data_auto_refresh_title">移除分身后刷新桌面</string>
+    <string name="data_auto_refresh_summary">从工作资料中移除分身后，清除三星 One UI 桌面上的残留图标</string>
+    <string name="data_auto_restore_title">恢复开机时被移除的分身</string>
+    <string name="data_auto_restore_summary">三星的 Dual App 代理程序可能在重启后移除 Dual Messenger 分身。开机后不久会重新安装这些分身，但不含原有数据</string>
+    <string name="data_keep_clones_title">重启后保留分身（高级）</string>
+    <string name="data_keep_clones_summary">停用三星的 Dual App 代理程序，使其无法在开机时删除 Dual Messenger 分身。停用期间，三星的 Dual Messenger 设置及其应用列表同步可能无法使用。可随时重新启用</string>
+    <string name="data_audit_title">命令审计日志</string>
+    <string name="data_audit_summary">查看 DualClone 运行过的所有 Shizuku 命令</string>
+    <string name="data_audit_clear_title">清除命令审计日志</string>
+    <string name="data_audit_clear_summary">删除此设备上保存的所有命令记录</string>
+    <string name="data_audit_clear_dialog_title">要清除审计日志吗？</string>
+    <string name="data_audit_clear_dialog_body">此设备上保存的所有命令记录都将被删除，且无法撤销。</string>
+    <string name="data_diagnostics_title">开发者诊断</string>
+    <string name="data_diagnostics_summary">数据库统计、Shizuku 详情和原始命令记录</string>
+
+    <string name="updates_version_title">版本</string>
+    <string name="updates_version_summary">%1$s（内部版本 %2$d）</string>
+    <string name="updates_check_title">检查更新</string>
+    <string name="updates_check_summary">在 GitHub 上查找新版本</string>
+
+    <string name="support_row_title">支持开发</string>
+    <string name="support_row_summary">UPI、PayPal 和 GitHub Sponsors</string>
+    <string name="attribution_row_title">开源致谢</string>
+    <string name="attribution_row_summary">DualClone 所依赖的项目和贡献者</string>
+    <string name="issue_row_title">反馈问题</string>
+    <string name="issue_row_summary">在 GitHub 上提交错误报告和功能建议</string>
+    <string name="privacy_row_title">隐私</string>
+    <string name="privacy_row_summary">仅检查更新时使用网络</string>
+
+    <string name="developer_role">Android 开发者</string>
+    <string name="settings_footer">专为三星 Galaxy 设备打造，让应用在多个用户空间中自由使用。</string>
+
+    <!-- Support sheet -->
+    <string name="support_title">支持开发</string>
+    <string name="support_intro">DualClone 免费、开源且完全离线运行。您的支持将用于维护和真机测试。</string>
+    <string name="support_upi_heading">UPI 付款（印度）</string>
+    <string name="support_upi_qr_description">UPI 二维码。点按可放大。</string>
+    <string name="support_upi_qr_large_description">放大的 UPI 二维码。点按可关闭。</string>
+    <string name="support_upi_hint">使用任意 UPI 应用扫码，或点按「使用 UPI 付款」</string>
+    <string name="support_upi_pay">使用 UPI 付款</string>
+    <string name="support_upi_copy">复制 UPI ID</string>
+    <string name="support_upi_chooser">使用 UPI 付款</string>
+    <string name="support_upi_copied">已复制 UPI ID</string>
+    <string name="support_upi_no_app">未找到 UPI 应用，已复制 UPI ID。</string>
+    <string name="support_international_heading">国际付款</string>
+
+    <!-- Attribution sheet -->
+    <string name="attribution_title">开源致谢</string>
+    <string name="attribution_intro">DualClone 建立在以下项目和贡献者的成果之上。</string>
+    <string name="attribution_open_link">打开 %1$s</string>
+    <!-- Home -->
+    <string name="action_clone">分身</string>
+    <string name="action_remove">移除</string>
+    <string name="search_hint">搜索应用或包名</string>
+    <string name="search_clear">清除搜索内容</string>
+    <string name="tab_all">全部</string>
+    <string name="tab_installed">未分身</string>
+    <string name="tab_cloned">已分身</string>
+    <string name="filter_and_sort">筛选与排序</string>
+    <string name="list_alphabet_rail">字母索引。拖动可跳转到对应字母。</string>
+    <string name="group_today">今天</string>
+    <string name="group_week">本周</string>
+    <string name="group_month">本月</string>
+    <string name="group_earlier">更早</string>
+    <string name="profile_target_heading">分身到</string>
+    <string name="badge_dual">双开</string>
+    <string name="badge_work">工作</string>
+    <string name="badge_system">系统</string>
+    <string name="badge_profile_owner">资料所有者</string>
+    <string name="badge_other">空间</string>
+    <string name="state_selected">已选择</string>
+    <string name="state_not_selected">未选择</string>
+    <string name="card_open_special_access">打开特殊权限</string>
+    <string name="card_toggle_selection">选择或取消选择</string>
+    <string name="card_special_access_description">%1$s 的特殊权限</string>
+    <string name="card_updated">更新于 %1$s</string>
+    <string name="card_installed">安装于 %1$s</string>
+    <string name="disabled_shizuku">Shizuku 尚未就绪，无法创建分身。</string>
+    <string name="disabled_paused">此空间已暂停。恢复后才能创建或移除分身。</string>
+    <string name="disabled_restricted">Samsung Knox 不允许向此空间添加分身。</string>
+    <string name="disabled_no_profile">没有可用的分身目标空间。</string>
+
+    <string name="shizuku_badge_ready">就绪</string>
+    <string name="shizuku_badge_checking">检查中</string>
+    <string name="shizuku_badge_grant">授权</string>
+    <string name="shizuku_badge_setup">设置</string>
+    <string name="shizuku_badge_stopped">已停止</string>
+    <string name="shizuku_summary_ready">已连接并获得授权</string>
+    <string name="shizuku_summary_checking">正在检查连接</string>
+    <string name="shizuku_summary_permission">运行中，需要授权</string>
+    <string name="shizuku_summary_dual_missing">运行中，尚未启用 Dual Messenger</string>
+    <string name="shizuku_summary_stopped">未运行。点按进行设置。</string>
+
+    <string name="guidance_permission_title">需要权限</string>
+    <string name="guidance_permission_body">Shizuku 正在运行。请允许 DualClone 执行软件包命令，然后即可开始创建分身。</string>
+    <string name="guidance_dual_title">尚未启用 Dual Messenger</string>
+    <string name="guidance_dual_body">三星尚未创建 Dual Messenger 空间。请打开设置指南启用它。</string>
+    <string name="guidance_stopped_title">Shizuku 未运行</string>
+    <string name="guidance_stopped_body">Shizuku 运行之前无法创建或移除分身。请先启动它，然后重新检查。</string>
+
+    <string name="noprofile_title">未找到分身空间</string>
+    <string name="noprofile_body_samsung">请前往「设置」中的「高级功能」启用 Dual Messenger。也可以使用 Island 创建工作资料。</string>
+    <string name="noprofile_body_other">请使用 Island 或 Shelter 创建工作资料，然后返回此处。</string>
+    <string name="noprofile_open_settings">打开 Dual Messenger 设置</string>
+
+    <string name="knox_title">安全文件夹受 Knox 保护</string>
+    <string name="knox_body">Samsung Knox 禁止命令行工具向安全文件夹添加应用。请直接打开安全文件夹管理其中的应用。</string>
+    <string name="knox_open">打开安全文件夹</string>
+
+    <string name="banner_paused_title">空间已暂停</string>
+    <string name="banner_paused_body">%1$s已暂停。请先恢复，再创建或移除分身。</string>
+    <string name="banner_host_copy_title">某个空间中安装了 DualClone</string>
+    <string name="banner_host_copy_body">用户 %1$d 中有一个 DualClone 副本。移除它可避免桌面图标混乱。</string>
+    <string name="banner_host_copy_action">移除副本</string>
+    <string name="banner_lost_title">分身已被系统移除</string>
+    <plurals name="banner_lost_body">
+        <item quantity="other">系统移除了 %1$d 个分身，但原应用仍已安装。恢复后图标会重新出现。分身数据已随之删除，应用将以全新状态启动。</item>
+    </plurals>
+    <string name="banner_lost_action">恢复</string>
+    <string name="banner_stale_title">分身列表可能已过时</string>
+    <string name="banner_stale_body">上次扫描空间失败，当前显示的是之前的结果。</string>
+    <string name="banner_launcher_title">桌面可能仍显示图标</string>
+    <string name="banner_launcher_body">三星 One UI 在移除应用后可能保留图标。重启桌面即可清除。</string>
+    <string name="banner_dismiss">知道了</string>
+    <string name="reconcile_ok">更新时间：%1$s</string>
+    <string name="reconcile_partial">更新时间：%1$s，部分空间无法读取</string>
+    <string name="reconcile_paused">更新时间：%1$s。%2$s。</string>
+    <string name="profile_problem_paused">%1$s已暂停</string>
+    <string name="profile_problem_stopped">%1$s已停止</string>
+    <string name="guidance_grant">授权</string>
+    <string name="time_just_now">刚刚</string>
+
+    <string name="empty_search_title">没有匹配结果</string>
+    <string name="empty_search_body">没有与「%1$s」匹配的应用。</string>
+    <string name="empty_search_clear">清除搜索内容</string>
+    <string name="empty_cloned_title">还没有分身应用</string>
+    <string name="empty_cloned_body">在「全部」标签页中选择应用并点按「分身」，即可将其复制到此空间。</string>
+    <string name="empty_cloned_action">浏览应用</string>
+    <string name="empty_installed_title">没有可分身的应用了</string>
+    <string name="empty_installed_body">符合当前筛选条件的应用都已创建分身。</string>
+    <string name="empty_all_title">未找到应用</string>
+    <string name="empty_all_body">下拉刷新应用列表。</string>
+    <string name="empty_all_action">刷新</string>
+
+    <string name="remove_dialog_title">要移除 %1$s 的分身吗？</string>
+    <string name="remove_dialog_body">%1$s中的分身及其全部数据将被删除。原应用不受影响。</string>
+    <plurals name="bulk_remove_dialog_title">
+        <item quantity="other">要移除 %d 个分身吗？</item>
+    </plurals>
+    <string name="bulk_remove_dialog_body">%1$s中的这些分身及其全部数据将被删除。原应用不受影响。</string>
+    <plurals name="bulk_selected">
+        <item quantity="other">已选择 %d 项</item>
+    </plurals>
+    <string name="bulk_clone">分身所选应用</string>
+    <string name="bulk_remove">移除所选分身</string>
+    <string name="bulk_exit">退出多选模式</string>
+    <string name="bulk_summary_cloned">已分身 %1$d 个，共 %2$d 个</string>
+    <string name="bulk_summary_removed">已移除 %1$d 个，共 %2$d 个</string>
+    <string name="bulk_summary_all_ok">所有应用均已成功处理。</string>
+    <string name="bulk_summary_retry">重试失败项</string>
+
+    <string name="pm_error_not_installed">该空间中未安装此应用。</string>
+    <string name="pm_error_policy">设备政策阻止了此更改。</string>
+    <string name="pm_error_owner">资料所有者阻止了此更改。</string>
+    <string name="pm_error_restricted">此空间不允许进行此更改。</string>
+    <string name="pm_error_security">Android 拒绝授予此命令所需的权限。</string>
+    <string name="pm_error_timeout">命令执行超时。</string>
+    <string name="pm_error_shizuku">Shizuku 不可用。</string>
+    <string name="pm_error_unknown">命令未成功执行。</string>
+
+    <!-- Sort and filter -->
+    <string name="sort_title">应用排序</string>
+    <string name="sort_name_asc">名称，A 到 Z</string>
+    <string name="sort_name_desc">名称，Z 到 A</string>
+    <string name="sort_recently_updated">最近更新</string>
+    <string name="sort_install_time">安装时间</string>
+    <string name="filter_heading">筛选</string>
+    <string name="filter_include_system">包含系统应用</string>
+    <string name="filter_uncloned_only">仅显示未分身应用</string>
+
+    <!-- App operations sheet -->
+    <string name="appops_title">%1$s中的特殊权限</string>
+    <string name="appops_info_title">为什么需要这些权限</string>
+    <string name="appops_info_body">分身运行在拥有独立存储的隔离空间中。这些权限让它能够访问共享文件、安装更新和显示悬浮窗。</string>
+    <string name="appops_files_title">所有文件访问权限</string>
+    <string name="appops_files_body">解决分身中文件管理器和媒体备份的问题</string>
+    <string name="appops_install_title">安装未知应用</string>
+    <string name="appops_install_body">允许分身中的浏览器或聊天应用发起 APK 安装</string>
+    <string name="appops_settings_title">修改系统设置</string>
+    <string name="appops_settings_body">允许分身中的工具更改铃声和显示选项</string>
+    <string name="appops_overlay_title">显示在其他应用上层</string>
+    <string name="appops_overlay_body">允许分身中的悬浮工具和聊天气泡显示悬浮窗</string>
+    <string name="appops_state_allowed">已允许</string>
+    <string name="appops_state_denied">已拒绝</string>
+    <string name="appops_state_default">系统默认</string>
+    <string name="appops_custom_title">自定义应用操作权限</string>
+    <string name="appops_custom_body">按名称授予任意其他 Android 应用操作权限</string>
+    <string name="appops_custom_hint">例如 POST_NOTIFICATION</string>
+    <string name="appops_custom_error">只能使用大写字母和下划线</string>
+    <string name="appops_custom_allow">允许</string>
+
+    <!-- Shizuku setup and onboarding -->
+    <string name="setup_title">设置 DualClone</string>
+    <string name="setup_intro">DualClone 需要借助 Shizuku 在无需 Root 的情况下管理三星用户空间。只需四个简单步骤。</string>
+    <string name="setup_intro_ready">一切就绪，可以关闭本指南。</string>
+    <string name="setup_step_done">已完成</string>
+    <string name="setup_step_current">当前步骤</string>
+    <string name="setup_step_upcoming">未开始</string>
+    <string name="setup_step_install_title">安装 Shizuku</string>
+    <string name="setup_step_install_body">从 GitHub 获取 Shizuku。thedjchi 分支版本会在设备重启后自动启动。</string>
+    <string name="setup_get_shizuku">获取 Shizuku</string>
+    <string name="setup_get_fork">获取分支版本</string>
+    <string name="setup_step_start_title">启动 Shizuku</string>
+    <string name="setup_step_start_body">打开 Shizuku，通过无线调试或电脑启动它。</string>
+    <string name="setup_wireless_debugging">开发者选项</string>
+    <string name="setup_step_grant_title">授权 DualClone</string>
+    <string name="setup_step_grant_body">授予 DualClone 执行软件包命令的权限。</string>
+    <string name="setup_grant">授予权限</string>
+    <string name="setup_denied_title">权限被拒绝</string>
+    <string name="setup_denied_body">打开 Shizuku，进入授权应用列表并开启 DualClone，然后重新检查。</string>
+    <string name="setup_step_profiles_title">选择空间</string>
+    <string name="setup_step_profiles_body">在主屏幕上选择 Dual Messenger 或工作资料作为分身目标。</string>
+    <string name="setup_step_profiles_dual_missing">三星尚未创建 Dual Messenger 空间。请前往「设置」中的「高级功能」，进入 Dual Messenger 启用一次。</string>
+    <string name="setup_step_profiles_not_samsung">Dual Messenger 是三星专属功能。在此设备上，请使用 Island 创建工作资料，然后在其中创建分身。</string>
+    <string name="setup_step_profiles_ready">已找到空间。请在主屏幕上选择一个。</string>
+
+    <!-- Audit log and diagnostics -->
+    <string name="audit_title">命令审计日志</string>
+    <string name="audit_empty_title">暂无命令记录</string>
+    <string name="audit_empty_body">DualClone 运行的每条 Shizuku 命令都会显示在这里。</string>
+    <plurals name="audit_entries">
+        <item quantity="other">%d 条记录</item>
+    </plurals>
+    <string name="audit_success">成功</string>
+    <string name="audit_failed">失败</string>
+    <string name="audit_result">结果 %1$s</string>
+    <string name="audit_meta">%1$s，用户 %2$d，退出代码 %3$d</string>
+    <string name="diag_shizuku_heading">特权后端</string>
+    <string name="diag_storage_heading">本地存储</string>
+    <string name="diag_uid">调用方 UID</string>
+    <string name="diag_selinux">SELinux 上下文</string>
+    <string name="diag_api">Shizuku API 版本</string>
+    <string name="diag_helper">进程辅助组件</string>
+    <string name="diag_helper_ok">可用</string>
+    <string name="diag_helper_missing">缺失</string>
+    <string name="diag_catalog">应用目录</string>
+    <string name="diag_clones">分身</string>
+    <string name="diag_indexed">已索引 %1$d 个应用</string>
+    <string name="diag_tracked">已跟踪 %1$d 个</string>
+    <string name="diag_audit_count">已记录 %1$d 条命令</string>
+    <string name="diag_unknown">未知</string>
+    <string name="diag_copy">复制报告</string>
+    <string name="diag_copied">已复制报告</string>
+    <string name="diag_report">DualClone 诊断信息。应用 %1$d，分身 %2$d，命令 %3$d，uid %4$s，context %5$s，api %6$s</string>
+    <string name="data_reconcile_title">上次空间检查</string>
+    <string name="licenses_row_title">许可证</string>
+    <string name="licenses_row_summary">第三方许可证</string>
+    <string name="profiles_advanced_title">显示其他用户</string>
+    <string name="profiles_advanced_summary">高级选项。将完整的 Android 用户列为分身目标。</string>
+
+    <!-- Backup and orphans -->
+    <string name="backup_title">备份与恢复</string>
+    <string name="backup_export">导出备份</string>
+    <string name="backup_export_body">将分身列表、应用权限预设和主题保存到一个文件。</string>
+    <string name="backup_import">导入备份</string>
+    <string name="backup_import_body">选择一个备份文件。在做出任何更改之前会先显示预览。</string>
+    <string name="backup_limits_title">备份不包含的内容</string>
+    <string name="backup_limits_body">没有 Root 权限无法复制应用数据，因此只保存分身列表和设置。</string>
+    <string name="backup_export_password_title">使用密码保护</string>
+    <string name="backup_export_password_body">留空则生成未加密的文件。设置密码后将使用 AES-256 加密备份。</string>
+    <string name="backup_import_password_title">需要密码</string>
+    <string name="backup_import_password_body">此备份已加密，请输入密码。</string>
+    <string name="backup_wrong_password">密码错误，请重试。</string>
+    <string name="backup_password_label">密码</string>
+    <string name="backup_preview_heading">预览</string>
+    <string name="backup_preview_empty">此备份中没有适用于本设备的分身。</string>
+    <plurals name="backup_skipped_title">
+        <item quantity="other">已跳过 %1$d 项</item>
+    </plurals>
+    <string name="backup_apply">恢复所选项</string>
+    <string name="backup_done_title">恢复完成</string>
+    <string name="backup_done_body">已分身 %1$d 个，失败 %2$d 个，跳过 %3$d 个。</string>
+    <string name="backup_result_done">已恢复</string>
+    <string name="backup_result_failed">失败</string>
+    <string name="backup_result_skipped">已跳过</string>
+    <string name="backup_error_title">备份出错</string>
+    <string name="backup_error_body">无法读取该文件。</string>
+
+    <string name="orphans_title">缺少原应用的分身</string>
+    <string name="orphans_info_title">查找范围</string>
+    <string name="orphans_info_body">原应用已卸载但仍留在某个空间中的应用。直接安装在该空间中的应用会被标记，并且不会默认选中。</string>
+    <string name="orphans_empty_title">无需清理</string>
+    <string name="orphans_empty_body">所有分身的原应用都仍然存在。</string>
+    <string name="orphans_failed_body">部分空间无法扫描，此列表可能不完整。</string>
+    <string name="orphans_rescan">重新扫描</string>
+    <string name="orphans_only_in_profile">仅存在于此空间</string>
+    <plurals name="orphans_remove">
+        <item quantity="other">移除 %d 个应用</item>
+    </plurals>
+    <plurals name="orphans_confirm_title">
+        <item quantity="other">要移除 %d 个应用吗？</item>
+    </plurals>
+    <string name="orphans_confirm_body">这些应用及其在各自空间中的全部数据将被删除。</string>
+
+    <!-- Attribution descriptions -->
+    <string name="attr_darq_body">主题架构、AMOLED 纯黑引擎和 AppOps 实现模式。</string>
+    <string name="attr_thedjchi_body">推荐使用的 Shizuku 分支版本，支持开机自启和重启后保持运行。</string>
+    <string name="attr_shizuku_body">用于特权 Binder 访问的无死锁 IPC 框架。</string>
+    <string name="attr_island_body">Android 容器化的多用户和工作资料理念。</string>
+    <string name="attr_dual_manager_body">trunone 对 Dual Messenger 的分析和架构研究。</string>
+    <string name="attr_artemis_body">设计令牌、高对比度二维码卡片和设备测试框架。</string>
+    <string name="attr_compose_body">Google 推出的声明式 Material 3 界面工具包。</string>
+    <string name="attr_mcu_body">源自 Google 的配色算法，由 Jordon de Hoog 移植到 Kotlin，可从一个种子颜色生成所有强调色配色方案。Apache License 2.0。</string>
+
+    <!-- Design round 2 -->
+    <string name="accent_more">更多颜色</string>
+    <string name="accent_teal">蓝绿色</string>
+    <string name="more_row_title">更多</string>
+    <string name="more_row_summary">审计日志、诊断和许可证</string>
+    <string name="more_title">更多</string>
+    <string name="updates_badge_new">新版本</string>
+    <string name="updates_obtainium_title">使用 Obtainium 关注新版本</string>
+    <string name="updates_obtainium_summary">将 DualClone 添加到 Obtainium 或 ObtainX，由它们通知新版本</string>
+    <string name="updates_daily_title">每日检查</string>
+    <string name="updates_daily_summary">每天查找一次新版本，绝不自动下载。</string>
+    <string name="updates_privacy_note">更新是 DualClone 中唯一使用网络的功能。仅在您检查更新时连接 GitHub。</string>
+    <string name="updates_state_checking">正在检查 GitHub</string>
+    <string name="updates_state_up_to_date">已是最新版本</string>
+    <string name="updates_state_available">发现新版本 %1$s</string>
+    <string name="updates_state_downloading">正在下载</string>
+    <string name="updates_state_downloading_percent">正在下载 %1$d%%</string>
+    <string name="updates_state_downloaded">版本 %1$s 已可安装</string>
+    <string name="update_sheet_title">有可用更新</string>
+    <string name="update_sheet_size">下载大小 %1$s</string>
+    <string name="update_sheet_download">下载更新</string>
+    <string name="update_sheet_install">安装</string>
+    <string name="update_sheet_verified">下载文件会与发布的校验和进行比对验证。</string>
+    <string name="update_sheet_failed">更新出错</string>
+    <string name="update_sheet_no_changelog">没有发布更新说明。</string>
+    <string name="update_sheet_to">更新到</string>
+    <string name="update_permission_title">允许 DualClone 安装应用</string>
+    <string name="update_permission_body">DualClone 需要您的许可才能开始更新。请打开设置并开启该权限，然后返回并点按「安装」。</string>
+    <string name="update_permission_open">打开设置</string>
+
+    <!-- Selective export -->
+    <string name="backup_section_absent">此文件中没有</string>
+    <string name="export_options_title">导出选项</string>
+    <string name="export_options_intro">选择要写入备份文件的内容。</string>
+    <string name="export_options_contents">包含</string>
+    <string name="export_options_none">请至少勾选一项再导出。</string>
+    <string name="export_preset_everything">全部内容</string>
+    <string name="export_preset_clones">仅分身列表</string>
+    <string name="export_preset_settings">仅设置</string>
+    <string name="export_part_clones">分身列表</string>
+    <string name="export_part_clones_body">各空间中已创建分身的应用</string>
+    <string name="export_part_presets">应用权限预设</string>
+    <string name="export_part_presets_body">为分身记住的特殊权限选择</string>
+    <string name="export_part_settings">设置</string>
+    <string name="export_part_settings_body">主题和更新选项，不含分身数据。</string>
+    <string name="backup_has_everything">此文件包含分身列表、应用权限预设和设置。</string>
+    <string name="backup_has_settings_only">此文件仅包含设置。</string>
+    <string name="backup_has_clones_only">此文件仅包含分身列表。</string>
+    <string name="backup_has_presets_only">此文件仅包含应用权限预设。</string>
+    <string name="backup_has_clones_presets">此文件包含分身列表和应用权限预设。</string>
+    <string name="backup_has_clones_settings">此文件包含分身列表和设置。</string>
+    <string name="backup_has_presets_settings">此文件包含应用权限预设和设置。</string>
+
+    <!-- Messages shown after an action -->
+    <string name="msg_cloned">已将 %1$s 分身到%2$s</string>
+    <string name="msg_removed">已移除 %1$s 的分身</string>
+    <string name="msg_removed_refreshed">已移除 %1$s，并刷新了桌面</string>
+    <string name="msg_profile_owner_protected">此应用负责管理该空间。移除它会导致整个空间被删除，因此予以保留</string>
+    <string name="msg_system_app_in_profile">这是该空间的系统应用而不是分身，因此予以保留</string>
+    <string name="msg_shizuku_not_ready">Shizuku 尚未就绪</string>
+    <string name="msg_profile_restricted">Samsung Knox 安全文件夹禁止外部命令行操作。请直接打开安全文件夹管理应用。</string>
+    <string name="msg_restore_lost_no_shizuku">Shizuku 尚未就绪，未恢复任何分身</string>
+    <plurals name="msg_restored_clones">
+        <item quantity="other">已恢复 %1$d 个分身</item>
+    </plurals>
+    <plurals name="msg_restored_clones_partial">
+        <item quantity="other">已恢复 %1$d 个分身，%2$d 个无法恢复</item>
+    </plurals>
+    <string name="msg_agent_off">已停用三星 Dual App 代理程序。分身现在可在重启后保留</string>
+    <string name="msg_agent_on">已重新启用三星 Dual App 代理程序</string>
+    <string name="msg_launcher_restarted">桌面已重启</string>
+    <string name="msg_launcher_missing">未找到三星桌面，无需刷新</string>
+    <string name="msg_launcher_failed">无法重启桌面</string>
+    <string name="msg_dual_activating">正在启用三星 Dual Messenger</string>
+    <string name="msg_dual_activated">已启用 Dual Messenger</string>
+    <string name="msg_dual_failed">无法启用 Dual Messenger。%1$s</string>
+    <string name="msg_dual_agent_not_started">无法启动 Dual Messenger 代理程序</string>
+    <string name="msg_audit_cleared">已清除命令审计日志</string>
+    <string name="msg_profiles_up_to_date">空间信息已是最新</string>
+    <string name="msg_profiles_unreadable">部分空间无法读取</string>
+    <string name="msg_backup_saved">备份已保存</string>
+    <string name="msg_backup_failed">备份失败。%1$s</string>
+    <string name="msg_restore_summary">恢复完成。已分身 %1$d 个，失败 %2$d 个，跳过 %3$d 个</string>
+    <string name="msg_restore_not_selected">未选中，保持原状</string>
+    <string name="msg_restore_no_result">未返回任何结果。</string>
+    <string name="msg_presets_applied">已应用 %1$d 项，失败 %2$d 项</string>
+    <string name="msg_skip_not_installed">本设备上未安装</string>
+    <string name="msg_skip_no_profile">本设备没有对应的空间</string>
+    <string name="msg_skip_restricted">该空间禁止命令行操作</string>
+    <string name="msg_host_copy_removed">已从该空间中移除 DualClone</string>
+    <string name="msg_action_removing">移除 %1$s</string>
+    <string name="msg_action_cloning">创建 %1$s 的分身</string>
+    <string name="msg_action_setting">设置 %1$s</string>
+    <string name="msg_action_switch_agent">切换三星 Dual App 代理程序</string>
+    <string name="msg_action_succeeded">%1$s成功</string>
+    <string name="msg_action_no_shizuku">%1$s失败，因为 Shizuku 不可用</string>
+    <string name="msg_action_failed">%1$s失败。%2$s</string>
+    <plurals name="msg_bulk_cloned">
+        <item quantity="other">已分身 %1$d 个应用，共 %2$d 个</item>
+    </plurals>
+    <plurals name="msg_bulk_removed">
+        <item quantity="other">已移除 %1$d 个应用，共 %2$d 个</item>
+    </plurals>
+    <string name="backup_problem_too_large">文件过大，不是有效的 DualClone 备份。</string>
+    <string name="backup_problem_not_a_backup">这不是 DualClone 备份文件。</string>
+    <string name="backup_problem_corrupt">备份文件已损坏或不完整。</string>
+    <string name="backup_problem_newer_version">此备份由更高版本的 DualClone 创建。</string>
+</resources>

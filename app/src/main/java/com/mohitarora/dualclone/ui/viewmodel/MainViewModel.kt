@@ -51,7 +51,7 @@ class MainViewModel @Inject constructor(
     private val eventChannel = UiEventChannel()
     private val controller = HomeController(viewModelScope, catalog, clones, profiles, appOps, shizuku, reconciler, settings, eventChannel)
 
-    private val _statusMessage = MutableStateFlow<String?>(null)
+    private val _statusMessage = MutableStateFlow<UiText?>(null)
     val statusMessage = _statusMessage.asStateFlow()
 
     val searchQuery: StateFlow<String> = controller.state.map { it.searchQuery }.stateIn(viewModelScope, SharingStarted.Eagerly, "")
@@ -89,7 +89,7 @@ class MainViewModel @Inject constructor(
         scheduler.ensurePeriodic()
         viewModelScope.launch {
             controller.events.events.collect { event ->
-                _statusMessage.value = (event.message as? UiText.Plain)?.value
+                _statusMessage.value = event.message
             }
         }
         viewModelScope.launch {
@@ -120,9 +120,9 @@ class MainViewModel @Inject constructor(
 
     fun enableTabletDualMessenger() {
         viewModelScope.launch {
-            _statusMessage.value = (Messages.activatingDualMessenger() as UiText.Plain).value
+            _statusMessage.value = Messages.activatingDualMessenger()
             val failure = dualMessenger.enable()
-            _statusMessage.value = ((if (failure == null) Messages.dualMessengerActivated() else Messages.dualMessengerFailed(failure)) as UiText.Plain).value
+            _statusMessage.value = if (failure == null) Messages.dualMessengerActivated() else Messages.dualMessengerFailed(failure)
         }
     }
 
@@ -137,7 +137,6 @@ class MainViewModel @Inject constructor(
             ProfileKind.OTHER_USER -> ProfileType.OTHER
         },
         isRunning = isRunning,
-        isRestricted = isRestricted,
-        restrictionReason = if (isRestricted) (Messages.profileRestricted() as UiText.Plain).value else null
+        isRestricted = isRestricted
     )
 }

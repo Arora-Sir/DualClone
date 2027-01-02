@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+* Simplified Chinese interface, used automatically when the system language is Simplified Chinese. Release notes, command output and the audit log stay in their original language.
+
+### Fixed
+* Background checks, including the restore of Dual Messenger clones after a boot, now see the profile list on their first run. In a freshly started process the list could still be empty, so the first run reported that no profiles were found and waited for a retry.
+
 ---
 
 ## [1.0.11] - 2026-11-19

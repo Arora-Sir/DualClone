@@ -8,6 +8,7 @@ import com.mohitarora.dualclone.domain.backup.BackupModel
 import com.mohitarora.dualclone.domain.backup.BackupParts
 import com.mohitarora.dualclone.domain.backup.BackupUpdateSettings
 import com.mohitarora.dualclone.domain.backup.BackupPreset
+import com.mohitarora.dualclone.domain.backup.BackupProblem
 import com.mohitarora.dualclone.domain.backup.BackupProfile
 import com.mohitarora.dualclone.domain.backup.BackupReadResult
 import com.mohitarora.dualclone.domain.backup.BackupTheme
@@ -91,7 +92,7 @@ class BackupRepository(
             )
             BackupReadResult.NeedsPassword -> PreviewResult.NeedsPassword
             BackupReadResult.WrongPasswordOrCorrupt -> PreviewResult.WrongPassword
-            is BackupReadResult.Invalid -> PreviewResult.Invalid(r.reason)
+            is BackupReadResult.Invalid -> PreviewResult.Invalid(r.problem)
         }
 
     /** Applies only the items whose include flag is true. */
@@ -131,5 +132,5 @@ sealed interface PreviewResult {
     data class Ready(val plan: RestorePlan) : PreviewResult
     data object NeedsPassword : PreviewResult
     data object WrongPassword : PreviewResult
-    data class Invalid(val reason: String) : PreviewResult
+    data class Invalid(val problem: BackupProblem) : PreviewResult
 }

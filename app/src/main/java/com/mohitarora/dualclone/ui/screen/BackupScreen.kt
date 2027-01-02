@@ -131,7 +131,7 @@ fun BackupScreen(phase: BackupPhase, actions: BackupActions, events: Flow<UiEven
                     )
                     is BackupPhase.Error -> DcInfoCard(
                         title = stringResource(R.string.backup_error_title),
-                        body = phase.reason.ifBlank { stringResource(R.string.backup_error_body) },
+                        body = phase.reason.resolve(context).ifBlank { stringResource(R.string.backup_error_body) },
                         tone = DcTone.Error,
                         action = { DcButton(stringResource(R.string.action_retry), actions.onReset, style = DcButtonStyle.Tonal) }
                     )
@@ -257,7 +257,7 @@ private fun PreviewContent(plan: RestorePlan, actions: BackupActions, modifier: 
                 item {
                     DcInfoCard(
                         title = pluralStringResource(R.plurals.backup_skipped_title, plan.skipped.size, plan.skipped.size),
-                        body = plan.skipped.joinToString(", ") { it.label },
+                        body = plan.skipped.joinToString(stringResource(R.string.separator_list)) { it.label },
                         tone = DcTone.Warning
                     )
                 }
@@ -288,12 +288,13 @@ private fun ResultContent(done: BackupPhase.Done, onDone: () -> Unit, modifier: 
                 )
             }
             items(done.lines, key = { "${it.userId}/${it.label}" }) { line ->
+                val separator = stringResource(R.string.separator_sentence)
                 ResultRow(
-                    label = line.label,
+                    label = line.label.resolve(context),
                     detail = listOfNotNull(
                         line.userId?.let { context.getString(R.string.profiles_user_id, it) },
                         line.reason?.resolve(context)
-                    ).joinToString(". ").ifEmpty { null },
+                    ).joinToString(separator).ifEmpty { null },
                     status = line.status
                 )
             }

@@ -34,8 +34,11 @@ sealed interface BackupReadResult {
     data class Ok(val model: BackupModel) : BackupReadResult
     data object NeedsPassword : BackupReadResult
     data object WrongPasswordOrCorrupt : BackupReadResult
-    data class Invalid(val reason: String) : BackupReadResult
+    data class Invalid(val problem: BackupProblem) : BackupReadResult
 }
+
+/** Why a file cannot be used. The screen turns each case into a sentence in the language of the app. */
+enum class BackupProblem { TOO_LARGE, NOT_A_BACKUP, CORRUPT, NEWER_VERSION }
 
 /**
  * Reads and writes the dualclone-backup-v1 file. Plain files are JSON.
@@ -87,14 +90,14 @@ object BackupCodec {
     }
 
     fun read(input: InputStream, password: CharArray? = null): BackupReadResult {
-        val raw = input.readBounded() ?: return BackupReadResult.Invalid("File is larger than ${MAX_INPUT_BYTES / 1024} KB")
+        val raw = input.readBounded() ?: return BackupReadResult.Invalid(BackupProblem.TOO_LARGE)
         val root = try {
             MiniJson.parse(String(raw, Charsets.UTF_8))
         } catch (e: MiniJson.JsonException) {
-            return BackupReadResult.Invalid("Not a valid backup file")
+            return BackupReadResult.Invalid(BackupProblem.NOT_A_BACKUP)
         }
-        val map = root as? Map<*, *> ?: return BackupReadResult.Invalid("Not a backup file")
-        if (map["format"] != FORMAT) return BackupReadResult.Invalid("Unsupported backup format")
+        val map = root as? Map<*, *> ?: return BackupReadResult.Invalid(BackupProblem.NOT_A_BACKUP)
+        if (map["format"] != FORMAT) return BackupReadResult.Invalid(BackupProblem.NOT_A_BACKUP)
         val decoded: Map<*, *> = if (map["encrypted"] == true) {
             if (password == null || password.isEmpty()) return BackupReadResult.NeedsPassword
             val plain = try {
@@ -102,7 +105,7 @@ object BackupCodec {
             } catch (e: GeneralSecurityException) {
                 return BackupReadResult.WrongPasswordOrCorrupt
             } catch (e: IllegalArgumentException) {
-                return BackupReadResult.Invalid("Corrupt encrypted backup")
+                return BackupReadResult.Invalid(BackupProblem.CORRUPT)
             }
             try {
                 MiniJson.parse(String(plain, Charsets.UTF_8)) as? Map<*, *>
@@ -112,10 +115,11 @@ object BackupCodec {
         } else {
             map
         }
+        if (((decoded["schemaVersion"] as? Long) ?: 0L) > SCHEMA_VERSION) return BackupReadResult.Invalid(BackupProblem.NEWER_VERSION)
         return try {
             BackupReadResult.Ok(fromMap(decoded))
         } catch (e: IllegalArgumentException) {
-            BackupReadResult.Invalid(e.message ?: "Malformed backup")
+            BackupReadResult.Invalid(BackupProblem.CORRUPT)
         }
     }
 
@@ -196,7 +200,7 @@ object BackupCodec {
 
     private fun fromMap(map: Map<*, *>): BackupModel {
         val version = (map["schemaVersion"] as? Long)?.toInt() ?: throw IllegalArgumentException("Missing schemaVersion")
-        require(version in 1..SCHEMA_VERSION) { "Backup was written by a newer version of DualClone" }
+        require(version in 1..SCHEMA_VERSION) { "Unsupported schemaVersion" }
         fun kindOf(v: Any?): ProfileKind =
             ProfileKind.entries.firstOrNull { it.name == v } ?: throw IllegalArgumentException("Unknown profile kind")
         fun str(m: Map<*, *>, k: String) = m[k] as? String ?: throw IllegalArgumentException("Missing $k")

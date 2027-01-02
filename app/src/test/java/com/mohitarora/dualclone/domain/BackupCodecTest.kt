@@ -4,6 +4,7 @@ import com.mohitarora.dualclone.domain.backup.BackupCodec
 import com.mohitarora.dualclone.domain.backup.BackupModel
 import com.mohitarora.dualclone.domain.backup.BackupPreset
 import com.mohitarora.dualclone.domain.backup.BackupProfile
+import com.mohitarora.dualclone.domain.backup.BackupProblem
 import com.mohitarora.dualclone.domain.backup.BackupReadResult
 import com.mohitarora.dualclone.domain.backup.BackupTheme
 import com.mohitarora.dualclone.domain.backup.MiniJson
@@ -88,7 +89,7 @@ class BackupCodecTest {
         assertTrue(BackupCodec.read(ByteArrayInputStream("not json".toByteArray())) is BackupReadResult.Invalid)
         assertTrue(BackupCodec.read(ByteArrayInputStream("{\"format\":\"other\"}".toByteArray())) is BackupReadResult.Invalid)
         val newer = String(encode()).replace("\"schemaVersion\":1", "\"schemaVersion\":99")
-        assertTrue(BackupCodec.read(ByteArrayInputStream(newer.toByteArray())) is BackupReadResult.Invalid)
+        assertEquals(BackupReadResult.Invalid(BackupProblem.NEWER_VERSION), BackupCodec.read(ByteArrayInputStream(newer.toByteArray())))
     }
 
     @Test

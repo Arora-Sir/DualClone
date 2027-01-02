@@ -32,13 +32,13 @@ sealed interface BackupPhase {
     data object WrongPassword : BackupPhase
     data class Preview(val plan: RestorePlan) : BackupPhase
     data class Done(val cloned: Int, val failed: Int, val skipped: Int, val lines: List<RestoreLine> = emptyList()) : BackupPhase
-    data class Error(val reason: String) : BackupPhase
+    data class Error(val reason: UiText) : BackupPhase
 }
 
 enum class RestoreStatus { Done, Failed, Skipped }
 
 /** One row of the finished restore, shown in place of the checkbox row it came from. */
-data class RestoreLine(val label: String, val userId: Int?, val status: RestoreStatus, val reason: UiText? = null)
+data class RestoreLine(val label: UiText, val userId: Int?, val status: RestoreStatus, val reason: UiText? = null)
 
 /**
  * Streams come from the Storage Access Framework, opened by the screen with ContentResolver.
@@ -79,7 +79,7 @@ class BackupViewModel @Inject constructor(
             val bytes = try {
                 withContext(Dispatchers.IO) { input.use { it.readBytes() } }
             } catch (t: Throwable) {
-                _phase.value = BackupPhase.Error(t.message.orEmpty())
+                _phase.value = BackupPhase.Error(UiText.Plain(t.message.orEmpty()))
                 return@launch
             }
             pendingBytes = bytes
@@ -100,7 +100,7 @@ class BackupViewModel @Inject constructor(
             is PreviewResult.Ready -> BackupPhase.Preview(r.plan)
             PreviewResult.NeedsPassword -> BackupPhase.NeedsPassword
             PreviewResult.WrongPassword -> BackupPhase.WrongPassword
-            is PreviewResult.Invalid -> BackupPhase.Error(r.reason)
+            is PreviewResult.Invalid -> BackupPhase.Error(Messages.backupProblem(r.problem))
         }
     }
 
@@ -146,31 +146,32 @@ class BackupViewModel @Inject constructor(
         val outcomes = report.cloneOutcomes.associateBy { it.userId to it.packageName }
         val lines = ArrayList<RestoreLine>()
         plan.clones.forEach { clone ->
+            val name = UiText.Plain(clone.packageName)
             val outcome = outcomes[clone.targetUserId to clone.packageName]?.result
             lines += when {
-                !clone.include -> RestoreLine(clone.packageName, clone.targetUserId, RestoreStatus.Skipped, Messages.restoreNotSelected())
-                outcome is OpResult.Success -> RestoreLine(clone.packageName, clone.targetUserId, RestoreStatus.Done)
-                outcome is OpResult.Failure -> RestoreLine(clone.packageName, clone.targetUserId, RestoreStatus.Failed, Messages.plain(Messages.describe(outcome.code)))
-                outcome == null -> RestoreLine(clone.packageName, clone.targetUserId, RestoreStatus.Failed, Messages.plain("No result was reported."))
-                else -> RestoreLine(clone.packageName, clone.targetUserId, RestoreStatus.Failed, Messages.shizukuNotReady())
+                !clone.include -> RestoreLine(name, clone.targetUserId, RestoreStatus.Skipped, Messages.restoreNotSelected())
+                outcome is OpResult.Success -> RestoreLine(name, clone.targetUserId, RestoreStatus.Done)
+                outcome is OpResult.Failure -> RestoreLine(name, clone.targetUserId, RestoreStatus.Failed, Messages.describe(outcome.code))
+                outcome == null -> RestoreLine(name, clone.targetUserId, RestoreStatus.Failed, Messages.restoreNoResult())
+                else -> RestoreLine(name, clone.targetUserId, RestoreStatus.Failed, Messages.shizukuNotReady())
             }
         }
-        plan.skipped.forEach { lines += RestoreLine(it.label, null, RestoreStatus.Skipped, Messages.restoreSkipReason(it.reason)) }
+        plan.skipped.forEach { lines += RestoreLine(UiText.Plain(it.label), null, RestoreStatus.Skipped, Messages.restoreSkipReason(it.reason)) }
         if (plan.hasAppOpsPresets) {
             val applied = report.presetsApplied
             val failed = report.presetsFailed
             if (applied + failed > 0) {
                 lines += RestoreLine(
-                    "Permission presets", null,
+                    Messages.restorePresetsLabel(), null,
                     if (failed == 0) RestoreStatus.Done else RestoreStatus.Failed,
-                    Messages.plain("$applied applied, $failed failed")
+                    Messages.restorePresetsApplied(applied, failed)
                 )
             }
         }
         if (plan.hasSettings) {
             val applied = report.themeApplied || report.updateSettingsApplied
             lines += RestoreLine(
-                "Settings", null,
+                Messages.restoreSettingsLabel(), null,
                 if (applied) RestoreStatus.Done else RestoreStatus.Skipped,
                 if (applied) null else Messages.restoreNotSelected()
             )

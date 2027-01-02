@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_err_network">无法连接 GitHub。请检查网络连接后重试。</string>
+    <string name="update_err_timeout">GitHub 响应超时。请稍后重试。</string>
+    <string name="update_err_bad_response">GitHub 返回了 DualClone 无法识别的响应。</string>
+    <string name="update_err_rate_limited">GitHub 目前限制了请求频率。请稍后再试。</string>
+    <string name="update_err_wrong_host">更新指向了不允许访问的地址，已被拦截。</string>
+    <string name="update_err_no_apk">最新版本中没有此应用的 APK。</string>
+    <string name="update_err_no_checksum">最新版本中没有校验和文件，无法验证。</string>
+    <string name="update_err_checksum">下载的文件与校验和不匹配，已删除。</string>
+    <string name="update_err_too_large">更新文件超过了允许的大小。</string>
+    <string name="update_err_interrupted">下载已中断。点按下载按钮可继续。</string>
+    <string name="update_err_storage">无法在此设备上保存更新文件。</string>
+    <string name="update_err_not_available">没有可下载的更新。请先检查更新。</string>
+</resources>

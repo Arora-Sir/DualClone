@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DualClone</string>
+    <string name="app_name" translatable="false">DualClone</string>
 
     <!-- Shared actions -->
     <string name="action_back">Back</string>
@@ -13,6 +13,9 @@
     <string name="action_check_again">Check again</string>
     <string name="action_continue">Continue</string>
     <string name="dc_loading">Loading</string>
+    <!-- Joiners for lines built from several parts. The quotes keep the trailing space. -->
+    <string name="separator_sentence">". "</string>
+    <string name="separator_list">", "</string>
 
     <!-- Theme -->
     <string name="theme_preset_wallpaper">Wallpaper</string>
@@ -84,7 +87,7 @@
 <string name="custom_color_contrast_dark">Contrast %1$.1f to 1 on a dark card</string>
 <string name="custom_color_contrast_light">Contrast %1$.1f to 1 on a light card</string>
 
-    <string name="profiles_shizuku_title">Shizuku</string>
+    <string name="profiles_shizuku_title" translatable="false">Shizuku</string>
     <string name="profiles_shizuku_open">Open Shizuku</string>
     <string name="profiles_shizuku_setup">Set up Shizuku</string>
     <string name="profiles_empty">No profiles found yet. Start Shizuku and grant permission.</string>
@@ -139,20 +142,20 @@
     <string name="privacy_row_title">Privacy</string>
     <string name="privacy_row_summary">Only update checks use the internet</string>
 
-    <string name="developer_name">Mohit Arora</string>
+    <string name="developer_name" translatable="false">Mohit Arora</string>
     <string name="developer_role">Android developer</string>
-    <string name="developer_avatar_description">Mohit Arora</string>
-    <string name="developer_link_github">@Arora-Sir</string>
-    <string name="developer_link_linkedin">in/arora-sir</string>
-    <string name="developer_link_website">mohitarora.me</string>
-    <string name="developer_link_x">@MohitAr0rA</string>
+    <string name="developer_avatar_description" translatable="false">Mohit Arora</string>
+    <string name="developer_link_github" translatable="false">@Arora-Sir</string>
+    <string name="developer_link_linkedin" translatable="false">in/arora-sir</string>
+    <string name="developer_link_website" translatable="false">mohitarora.me</string>
+    <string name="developer_link_x" translatable="false">@MohitAr0rA</string>
     <string name="settings_footer">Crafted for Samsung Galaxy devices to unlock full multi-user app freedom.</string>
 
     <!-- Support sheet -->
     <string name="support_title">Support development</string>
     <string name="support_intro">DualClone is free, open source and fully offline. Your support pays for maintenance and for testing on real devices.</string>
     <string name="support_upi_heading">UPI payment (India)</string>
-    <string name="support_upi_logo_description">UPI</string>
+    <string name="support_upi_logo_description" translatable="false">UPI</string>
     <string name="support_upi_qr_description">UPI QR code. Tap to enlarge.</string>
     <string name="support_upi_qr_large_description">Large UPI QR code. Tap to close.</string>
     <string name="support_upi_hint">Scan the code with any UPI app or tap Pay with UPI</string>
@@ -162,8 +165,8 @@
     <string name="support_upi_copied">UPI ID copied</string>
     <string name="support_upi_no_app">No UPI app found. UPI ID copied.</string>
     <string name="support_international_heading">International</string>
-    <string name="support_paypal">PayPal</string>
-    <string name="support_sponsors">GitHub Sponsors</string>
+    <string name="support_paypal" translatable="false">PayPal</string>
+    <string name="support_sponsors" translatable="false">GitHub Sponsors</string>
 
     <!-- Attribution sheet -->
     <string name="attribution_title">Open source thanks</string>
@@ -431,21 +434,21 @@
     <string name="orphans_confirm_body">The apps and all of their data in their profiles will be deleted.</string>
 
     <!-- Attribution descriptions -->
-    <string name="attr_darq_title">DarQ-Reborn</string>
+    <string name="attr_darq_title" translatable="false">DarQ-Reborn</string>
     <string name="attr_darq_body">Theming architecture, the pure black AMOLED engine and AppOps patterns.</string>
-    <string name="attr_thedjchi_title">thedjchi / Shizuku</string>
+    <string name="attr_thedjchi_title" translatable="false">thedjchi / Shizuku</string>
     <string name="attr_thedjchi_body">Recommended Shizuku fork with boot auto-start and reboot persistence.</string>
-    <string name="attr_shizuku_title">Shizuku</string>
+    <string name="attr_shizuku_title" translatable="false">Shizuku</string>
     <string name="attr_shizuku_body">Deadlock-free IPC framework for privileged binder access.</string>
-    <string name="attr_island_title">Island</string>
+    <string name="attr_island_title" translatable="false">Island</string>
     <string name="attr_island_body">Multi-user and work profile concepts for Android containerization.</string>
-    <string name="attr_dual_manager_title">Dual-Manager</string>
+    <string name="attr_dual_manager_title" translatable="false">Dual-Manager</string>
     <string name="attr_dual_manager_body">Dual Messenger inspection and architecture by trunone.</string>
-    <string name="attr_artemis_title">Super-Artemis</string>
+    <string name="attr_artemis_title" translatable="false">Super-Artemis</string>
     <string name="attr_artemis_body">Design tokens, high contrast QR cards and the device test harness.</string>
-    <string name="attr_compose_title">Jetpack Compose</string>
+    <string name="attr_compose_title" translatable="false">Jetpack Compose</string>
     <string name="attr_compose_body">Declarative Material 3 UI toolkit by Google.</string>
-    <string name="attr_mcu_title">Material Color Utilities</string>
+    <string name="attr_mcu_title" translatable="false">Material Color Utilities</string>
     <string name="attr_mcu_body">The color algorithm from Google, ported to Kotlin by Jordon de Hoog, generates every accent palette from one seed color. Apache License 2.0.</string>
 
     <!-- Design round 2 -->
@@ -500,4 +503,63 @@
     <string name="backup_has_clones_presets">This file has the clone list and app permission presets.</string>
     <string name="backup_has_clones_settings">This file has the clone list and settings.</string>
     <string name="backup_has_presets_settings">This file has app permission presets and settings.</string>
+
+    <!-- Messages shown after an action -->
+    <string name="msg_cloned">Cloned %1$s to %2$s</string>
+    <string name="msg_removed">Removed the clone of %1$s</string>
+    <string name="msg_removed_refreshed">%1$s removed. Home screen refreshed</string>
+    <string name="msg_profile_owner_protected">This app manages the profile. Removing it would delete the profile, so it is left alone</string>
+    <string name="msg_system_app_in_profile">This is a system app of the profile, not a clone, so it is left alone</string>
+    <string name="msg_shizuku_not_ready">Shizuku is not ready</string>
+    <string name="msg_profile_restricted">Samsung Knox Secure Folder blocks external shell commands. Open Secure Folder directly to manage apps.</string>
+    <string name="msg_restore_lost_no_shizuku">Shizuku is not ready, nothing was restored</string>
+    <plurals name="msg_restored_clones">
+        <item quantity="one">Restored %1$d clone</item>
+        <item quantity="other">Restored %1$d clones</item>
+    </plurals>
+    <plurals name="msg_restored_clones_partial">
+        <item quantity="one">Restored %1$d clone, %2$d could not be restored</item>
+        <item quantity="other">Restored %1$d clones, %2$d could not be restored</item>
+    </plurals>
+    <string name="msg_agent_off">Samsung Dual App agent is off. Clones now survive a reboot</string>
+    <string name="msg_agent_on">Samsung Dual App agent is back on</string>
+    <string name="msg_launcher_restarted">Home screen restarted</string>
+    <string name="msg_launcher_missing">No Samsung launcher found, nothing to refresh</string>
+    <string name="msg_launcher_failed">Could not restart the home screen</string>
+    <string name="msg_dual_activating">Activating Samsung Dual Messenger</string>
+    <string name="msg_dual_activated">Dual Messenger activated</string>
+    <string name="msg_dual_failed">Could not activate Dual Messenger. %1$s</string>
+    <string name="msg_dual_agent_not_started">The Dual Messenger agent could not be started</string>
+    <string name="msg_audit_cleared">Command audit log cleared</string>
+    <string name="msg_profiles_up_to_date">Profiles are up to date</string>
+    <string name="msg_profiles_unreadable">Could not read every profile</string>
+    <string name="msg_backup_saved">Backup saved</string>
+    <string name="msg_backup_failed">Backup failed. %1$s</string>
+    <string name="msg_restore_summary">Restore finished. %1$d cloned, %2$d failed, %3$d skipped</string>
+    <string name="msg_restore_not_selected">Not selected, left as it was</string>
+    <string name="msg_restore_no_result">No result was reported.</string>
+    <string name="msg_presets_applied">%1$d applied, %2$d failed</string>
+    <string name="msg_skip_not_installed">Not installed on this device</string>
+    <string name="msg_skip_no_profile">This device has no matching profile</string>
+    <string name="msg_skip_restricted">That profile blocks shell commands</string>
+    <string name="msg_host_copy_removed">Removed DualClone from the profile</string>
+    <string name="msg_action_removing">Removing %1$s</string>
+    <string name="msg_action_cloning">Cloning %1$s</string>
+    <string name="msg_action_setting">Setting %1$s</string>
+    <string name="msg_action_switch_agent">Switching the Samsung Dual App agent</string>
+    <string name="msg_action_succeeded">%1$s succeeded</string>
+    <string name="msg_action_no_shizuku">%1$s failed because Shizuku is not available</string>
+    <string name="msg_action_failed">%1$s failed. %2$s</string>
+    <plurals name="msg_bulk_cloned">
+        <item quantity="one">Cloned %1$d of %2$d app</item>
+        <item quantity="other">Cloned %1$d of %2$d apps</item>
+    </plurals>
+    <plurals name="msg_bulk_removed">
+        <item quantity="one">Removed %1$d of %2$d app</item>
+        <item quantity="other">Removed %1$d of %2$d apps</item>
+    </plurals>
+    <string name="backup_problem_too_large">The file is too large to be a DualClone backup.</string>
+    <string name="backup_problem_not_a_backup">This is not a DualClone backup file.</string>
+    <string name="backup_problem_corrupt">The backup file is damaged or incomplete.</string>
+    <string name="backup_problem_newer_version">This backup was written by a newer version of DualClone.</string>
 </resources>

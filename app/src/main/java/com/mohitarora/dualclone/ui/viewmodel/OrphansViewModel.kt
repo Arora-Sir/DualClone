@@ -76,7 +76,7 @@ class OrphansViewModel @Inject constructor(
             val results = chosen.groupBy { it.userId }.flatMap { (userId, list) ->
                 repository.purge(list.map { it.packageName }, userId)
             }
-            eventChannel.send(UiEvent(Messages.bulkSummary("Removed", results.map { it.packageName to it.result })))
+            eventChannel.send(UiEvent(Messages.bulkSummary(BulkKind.REMOVE, results.map { it.packageName to it.result })))
             val removed = results.filter { it.result is OpResult.Success }.map { it.packageName }.toSet()
             _state.update { s ->
                 s.copy(

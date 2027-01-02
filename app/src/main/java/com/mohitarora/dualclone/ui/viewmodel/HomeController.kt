@@ -266,13 +266,13 @@ class HomeController(
                             events.send(UiEvent(Messages.removed(app.appName)))
                         }
                     } else {
-                        events.send(UiEvent(Messages.failure("Removing ${app.appName}", result)))
+                        events.send(UiEvent(Messages.failure(Messages.removingAction(app.appName), result)))
                     }
                 } else {
                     val result = clones.clone(app.packageName, profile.userId)
                     events.send(
                         UiEvent(
-                            if (result is OpResult.Success) Messages.cloned(app.appName, Messages.profileLabel(profile)) else Messages.failure("Cloning ${app.appName}", result)
+                            if (result is OpResult.Success) Messages.cloned(app.appName, Messages.profileLabel(profile)) else Messages.failure(Messages.cloningAction(app.appName), result)
                         )
                     )
                 }
@@ -303,12 +303,11 @@ class HomeController(
                 val results = if (kind == BulkKind.CLONE) clones.cloneAll(packages, profile.userId) else clones.removeAll(packages, profile.userId)
                 val summary = BulkSummary(kind, profile.userId, results)
                 bulkSummary.value = summary
-                val verb = if (kind == BulkKind.CLONE) "Cloned" else "Removed"
                 val hasSuccess = results.any { it.result is OpResult.Success }
                 val offerRefresh = kind == BulkKind.REMOVE && hasSuccess && profile.kind == ProfileKind.WORK && !settings.autoRefreshLauncher.value
                 events.send(
                     UiEvent(
-                        message = Messages.bulkSummary(verb, results.map { it.packageName to it.result }),
+                        message = Messages.bulkSummary(kind, results.map { it.packageName to it.result }),
                         actionLabel = if (offerRefresh) Messages.refreshLauncherAction() else null,
                         actionId = if (offerRefresh) ACTION_REFRESH_LAUNCHER else null
                     )
@@ -368,7 +367,7 @@ class HomeController(
         scope.launch {
             val pkg = clones.hostCopies().first().firstOrNull { it.first == userId }?.second ?: return@launch
             val result = clones.remove(pkg, userId)
-            events.send(UiEvent(if (result is OpResult.Success) Messages.plain("Removed DualClone from the profile") else Messages.failure("Removing DualClone", result)))
+            events.send(UiEvent(if (result is OpResult.Success) Messages.removedHostCopy() else Messages.failure(Messages.removingAction("DualClone"), result)))
         }
     }
 
@@ -400,7 +399,7 @@ class HomeController(
         val userId = profiles.selected.value?.userId ?: return
         scope.launch {
             val result = appOps.setRemembered(pkg, op, if (allow) "allow" else "deny", userId, remember = true)
-            if (result is OpResult.Success) loadAppOps(pkg) else events.send(UiEvent(Messages.failure("Setting $op", result)))
+            if (result is OpResult.Success) loadAppOps(pkg) else events.send(UiEvent(Messages.failure(Messages.settingAction(op), result)))
         }
     }
 

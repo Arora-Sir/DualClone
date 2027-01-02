@@ -13,6 +13,7 @@ Thanks for helping. Bug reports, device test results and pull requests are welco
 * Network calls reside strictly in the `update` package. A change that adds network code elsewhere, another permission, a network library, analytics or crash reporting will not be merged. `scripts/release/check_network_imports.py` and the release permission allow-list enforce this.
 * Keep changes small and focused. Match the style of the surrounding code.
 * All user-facing text goes in `strings.xml`. Hardcoded text in Compose code is rejected.
+* A new or changed string also needs its translation in `values-zh-rCN`. `TranslationParityTest` fails when a name or placeholder differs.
 * Every shell argument that comes from outside must pass `PackageValidator` or an allow-list.
 * New behavior needs a test. Parser changes need a fixture of real command output.
 * Use demo data in screenshots and logs. Remove device serials, addresses and personal app lists.
